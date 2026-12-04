@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ouro Verde Floricultura · Buquês com entrega em Sobral e Ibiapina</title>
+  <meta name="description" content="Floricultura Ouro Verde: buquês de rosas montados à mão, com mosquitinho e embalagem presenteável. Entregas em Sobral e Ibiapina. Faça seu pedido pelo WhatsApp." />
+  <meta name="theme-color" content="#fbf4ec" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Ouro Verde Floricultura · Mais que flores, é sobre sentimentos" />
+  <meta property="og:description" content="Buquês de rosas montados à mão, com entrega em Sobral e Ibiapina. Peça pelo WhatsApp." />
+  <meta property="og:image" content="assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a8772a" /><stop offset=".45" stop-color="#e3c174" /><stop offset=".7" stop-color="#c39343" /><stop offset="1" stop-color="#9c6c22" />
+      </linearGradient>
+    </defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><path d="M9 8h7M9 11.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+    <symbol id="i-truck" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h16v14H3zM19 13h5.5l4.5 4.5V22H19" /><circle cx="8.5" cy="23.5" r="2.5" fill="var(--paper, #fff)" /><circle cx="23.5" cy="23.5" r="2.5" fill="var(--paper, #fff)" /><path d="M8 12.5c1.3-1.6 3.6-1.2 3.6.6 0 1.8-3.6 3.6-3.6 3.6S4.4 14.9 4.4 13.1c0-1.8 2.3-2.2 3.6-.6Z" transform="translate(3 -.5)" /></g></symbol>
+    <symbol id="i-hand" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4c3 2.6 3 6.8 0 9.4-3-2.6-3-6.8 0-9.4Z" /><path d="M16 13.4c-2.4.2-5-1.3-5.8-4.2 2.6-.6 5 .8 5.8 4.2ZM16 13.4c2.4.2 5-1.3 5.8-4.2-2.6-.6-5 .8-5.8 4.2ZM16 13.5V19" /><path d="M4 20h4.5l4 2.2h5.2a1.6 1.6 0 0 1 0 3.2H13M8.5 27.5l3.4 1.3c1 .4 2 .4 3 0L27 23.8a1.8 1.8 0 0 0-1.6-3.1L19.5 23" /><path d="M4 18.5v10" /></g></symbol>
+    <symbol id="i-gift" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="12" width="22" height="6" rx="1" /><path d="M7 18v10h18V18M16 12v16M16 12c-1.5-4-7-6-7.6-3C7.8 11.6 12 12 16 12Zm0 0c1.5-4 7-6 7.6-3 .6 2.6-3.6 3-7.6 3Z" /></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h22v15H14l-6 5v-5H5z" /><path d="M16 17.5s-4.2-2.4-4.2-5c0-2.6 3.2-3 4.2-.8 1-2.2 4.2-1.8 4.2.8 0 2.6-4.2 5-4.2 5Z" /></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+
+    <!-- Ocasiões (traço fino) -->
+    <symbol id="o-cake" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 40h30M11 40V27h26v13M11 32c3 2.4 5.6 2.4 8.6 0s5.6-2.4 8.6 0 5.6 2.4 8.8 0" /><path d="M17 27v-5M24 27v-5M31 27v-5" /><path d="M17 18.5c-1.3-1.5 0-3.2 0-4.5 1.4 1.3 1.4 3 0 4.5ZM24 18.5c-1.3-1.5 0-3.2 0-4.5 1.4 1.3 1.4 3 0 4.5ZM31 18.5c-1.3-1.5 0-3.2 0-4.5 1.4 1.3 1.4 3 0 4.5Z" /></g></symbol>
+    <symbol id="o-hearts" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M19 36S7 28.6 7 20.4C7 15 13.5 13 16.6 17.8 19.6 13 26 15 26 20.4" /><path d="M30 39s-11-6.8-11-14.4c0-5 6-6.8 8.8-2.4 2.8-4.4 8.8-2.6 8.8 2.4C36.6 32.2 30 39 30 39Z" /><path d="M36 12l2-4M40 15l4-1.5M33 10.5 32 6" stroke-linecap="round" /></g></symbol>
+    <symbol id="o-ring" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="24" cy="29" r="11" /><circle cx="24" cy="29" r="8" opacity=".5" /><path d="m19 14 5-6 5 6-5 4z" /><path d="M19 14h10" /></g></symbol>
+    <symbol id="o-mom" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 22c-4-3.4-4-9 0-12.4 4 3.4 4 9 0 12.4Z" /><path d="M24 22c-3.6.4-7.6-1.8-8.8-6.2 4-.8 7.6 1.3 8.8 6.2ZM24 22c3.6.4 7.6-1.8 8.8-6.2-4-.8-7.6 1.3-8.8 6.2ZM24 22v18" /><path d="M24 33c-3-3.4-7.4-3.6-10-2 2 3.6 6.4 4.4 10 2ZM24 30c3-3.4 7.4-3.6 10-2-2 3.6-6.4 4.4-10 2Z" /></g></symbol>
+    <symbol id="o-cap" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 19 20-9 20 9-20 9z" /><path d="M12 22.6V32c3.6 4 20.4 4 24 0v-9.4M40 21v10" /><circle cx="40" cy="33" r="1.6" /></g></symbol>
+    <symbol id="o-sun" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 33c-6-5-6-12 0-17 6 5 6 12 0 17Z" /><path d="M24 33v8M18 41h12" /><path d="M24 9V5M35 13l3-3M13 13l-3-3M40 23h4M4 23h4" /></g></symbol>
+
+    <!-- Rosa e buquê ilustrados (placeholder das fotos) -->
+    <symbol id="art-rose" viewBox="-20 -20 40 40" overflow="visible">
+      <circle r="18" fill="var(--c, #a3102a)" />
+      <path d="M-11-3C-9-13 6-15 11-6 15 2 8 11 0 10-7 9-9 2-5-2-1-6 6-4 6 1 6 5 1 6-1 3" fill="none" stroke="rgba(40,0,8,.35)" stroke-width="2" stroke-linecap="round" />
+      <path d="M-14 6C-11 14 4 17 12 10" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.6" stroke-linecap="round" />
+    </symbol>
+    <symbol id="art-bouquet" viewBox="0 0 200 240">
+      <path d="M28 82 100 30l72 52-44 152H72Z" fill="#fff" stroke="#d5b169" stroke-width="2" stroke-linejoin="round" />
+      <g fill="var(--leaf, #2f5e34)">
+        <path d="M44 92c-10-14-10-30-4-40 12 10 14 26 4 40Z" /><path d="M156 92c10-14 10-30 4-40-12 10-14 26-4 40Z" />
+        <path d="M60 70C48 64 40 52 40 40c14 2 22 14 20 30Z" /><path d="M140 70c12-6 20-18 20-30-14 2-22 14-20 30Z" />
+      </g>
+      <g fill="var(--gold-fl, #e2b72c)"><circle cx="58" cy="44" r="2.6" /><circle cx="54" cy="38" r="2.2" /><circle cx="61" cy="36" r="2" /><circle cx="50" cy="32" r="1.8" /><circle cx="57" cy="29" r="1.8" /><circle cx="146" cy="44" r="2.6" /><circle cx="150" cy="37" r="2.2" /><circle cx="143" cy="35" r="2" /><circle cx="152" cy="30" r="1.8" /><circle cx="146" cy="27" r="1.8" /></g>
+      <g style="--c: var(--r2, #f4ede2)"><use href="#art-rose" x="57" y="70" width="40" height="40" transform="translate(-20 -20)" /><use href="#art-rose" x="143" y="70" width="40" height="40" transform="translate(-20 -20)" /></g>
+      <g style="--c: var(--r1, #a3102a)"><use href="#art-rose" x="80" y="52" width="40" height="40" transform="translate(-20 -20)" /><use href="#art-rose" x="120" y="52" width="40" height="40" transform="translate(-20 -20)" /><use href="#art-rose" x="100" y="82" width="44" height="44" transform="translate(-22 -22)" /></g>
+      <g style="--c: var(--r3, #a3102a)"><use href="#art-rose" x="72" y="96" width="36" height="36" transform="translate(-18 -18)" /><use href="#art-rose" x="128" y="96" width="36" height="36" transform="translate(-18 -18)" /></g>
+      <g fill="#fff" stroke="rgba(120,100,70,.25)" stroke-width=".6">
+        <circle cx="100" cy="40" r="3" /><circle cx="94" cy="36" r="2.4" /><circle cx="106" cy="35" r="2.4" /><circle cx="68" cy="58" r="2.8" /><circle cx="64" cy="52" r="2.2" /><circle cx="132" cy="58" r="2.8" /><circle cx="137" cy="52" r="2.2" /><circle cx="100" cy="62" r="2.6" /><circle cx="86" cy="72" r="2.4" /><circle cx="114" cy="72" r="2.4" /><circle cx="60" cy="88" r="2.6" /><circle cx="140" cy="88" r="2.6" /><circle cx="88" cy="104" r="2.4" /><circle cx="112" cy="104" r="2.4" /><circle cx="100" cy="108" r="2.6" /><circle cx="46" cy="72" r="2.2" /><circle cx="154" cy="72" r="2.2" /><circle cx="75" cy="44" r="2" /><circle cx="125" cy="44" r="2" />
+      </g>
+      <path d="M22 104 100 120l78-16-50 130H72Z" fill="#fffdf8" stroke="#d5b169" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M30 110 100 125l70-15" fill="none" stroke="#e3c174" stroke-width="1" />
+      <path d="M78 196h44l-3 9H81Z" fill="#c9a04d" />
+      <path d="M100 200c-10 6-14 18-12 26M100 200c10 6 14 18 12 26" fill="none" stroke="#c9a04d" stroke-width="3" stroke-linecap="round" />
+    </symbol>
+    <symbol id="mark-line" viewBox="0 0 120 130"><g>
+<path d="M15 60A45 45 0 1 0 104 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M60 126C59 108 61 86 60 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+<path d="M59 104C46 104 30 94 24 76C40 76 54 86 59 104Z" fill="currentColor"/>
+<path d="M59 104C50 96 36 86 24 76" fill="none" stroke="none" stroke-width=".9" opacity=".6"/>
+<path d="M61 96C74 94 90 82 98 62C80 62 66 76 61 96Z" fill="currentColor"/>
+<path d="M61 96C72 84 86 70 98 62" fill="none" stroke="none" stroke-width=".9" opacity=".55"/>
+<path d="M59 80C50 78 42 70 40 60C50 62 57 70 59 80Z" fill="currentColor"/>
+<g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+<path d="M57 66C40 70 25 62 17 48C32 45 48 52 57 66Z"/>
+<path d="M63 66C80 70 95 62 103 48C88 45 72 52 63 66Z"/>
+<path d="M58 64C41 60 31 44 33 25C46 30 55 44 58 64Z"/>
+<path d="M62 64C79 60 89 44 87 25C74 30 65 44 62 64Z"/>
+<path d="M60 64C47 51 47 27 60 9C73 27 73 51 60 64Z"/>
+</g>
+<g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"><path d="M60 60 53 34M60 60V30M60 60 67 34"/></g>
+<g fill="currentColor"><circle cx="53" cy="33" r="2.2"/><circle cx="60" cy="28.5" r="2.2"/><circle cx="67" cy="33" r="2.2"/></g>
+</g></symbol>
+    <symbol id="art-single" viewBox="0 0 200 240">
+      <path d="M62 78 100 36l38 42-24 154H86Z" fill="#fff" stroke="#d5b169" stroke-width="2" stroke-linejoin="round" />
+      <g fill="var(--leaf, #2f5e34)"><path d="M78 96c-10-10-12-24-8-34 10 8 13 22 8 34Z" /><path d="M122 96c10-10 12-24 8-34-10 8-13 22-8 34Z" /></g>
+      <g fill="#e2b72c"><circle cx="128" cy="52" r="2.4" /><circle cx="132" cy="46" r="2" /><circle cx="126" cy="44" r="1.8" /></g>
+      <use href="#art-rose" x="100" y="74" width="52" height="52" transform="translate(-26 -26)" style="--c: var(--r1, #a3102a)" />
+      <g fill="#fff" stroke="rgba(120,100,70,.25)" stroke-width=".6"><circle cx="76" cy="66" r="3" /><circle cx="72" cy="58" r="2.4" /><circle cx="80" cy="52" r="2.2" /><circle cx="124" cy="66" r="3" /><circle cx="120" cy="58" r="2.2" /><circle cx="84" cy="100" r="2.6" /><circle cx="116" cy="100" r="2.6" /><circle cx="100" cy="104" r="2.4" /><circle cx="90" cy="46" r="2" /><circle cx="110" cy="44" r="2" /></g>
+      <path d="M58 106 100 118l42-12-30 124H88Z" fill="#fffdf8" stroke="#d5b169" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M86 196h28l-2 8H88Z" fill="#c9a04d" />
+      <path d="M100 200c-7 6-10 16-8 24M100 200c7 6 10 16 8 24" fill="none" stroke="#c9a04d" stroke-width="2.6" stroke-linecap="round" />
+    </symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="topo">
+    <a class="brand" href="#topo" aria-label="Ouro Verde Floricultura, início">
+      <img class="brand__logo" src="assets/logo-horizontal.svg" alt="Ouro Verde Floricultura" width="177" height="38" />
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#ocasioes">Ocasiões</a>
+      <a href="#buques">Buquês</a>
+      <a href="#entregas">Entregas</a>
+      <a href="#como-pedir">Como pedir</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn--rose btn--sm" data-whatsapp="Olá! Vim pelo site e gostaria de fazer um pedido." href="#pedido">
+      <svg aria-hidden="true"><use href="#i-wa" /></svg>
+      Fazer pedido
+    </a>
+  </header>
+
+  <!-- ============ HERO 3D ============ -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <canvas class="hero__canvas" id="scene" aria-hidden="true"></canvas>
+    <div class="hero__fallback" aria-hidden="true"><svg viewBox="0 0 200 240"><use href="#art-bouquet" /></svg></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="eyebrow eyebrow--line">Floricultura · Sobral e Ibiapina</p>
+        <h1 id="hero-title" class="hero__title">
+          Mais que flores, é sobre <span class="nowrap"><em class="foil">sentimentos</em>.</span>
+        </h1>
+        <p class="hero__lead">
+          Buquês de rosas montados à mão, com mosquitinho, solidago e aquele embrulho branco e dourado
+          que já chega pronto para emocionar. Fazemos entregas.
+        </p>
+        <div class="hero__ctas">
+          <a class="btn btn--rose" data-whatsapp="Olá! Vim pelo site e gostaria de fazer um pedido." href="#pedido">
+            <svg aria-hidden="true"><use href="#i-wa" /></svg>
+            Pedir pelo WhatsApp
+          </a>
+          <a class="btn btn--ghost" data-link="catalogo" href="#buques">
+            <svg aria-hidden="true"><use href="#i-book" /></svg>
+            Ver catálogo
+          </a>
+        </div>
+        <ul class="hero__perks" aria-label="Diferenciais">
+          <li><svg aria-hidden="true"><use href="#i-truck" /></svg><span><strong>Entregas</strong> em Sobral e Ibiapina</span></li>
+          <li><svg aria-hidden="true"><use href="#i-hand" /></svg><span><strong>Montado à mão</strong> para cada pedido</span></li>
+          <li><svg aria-hidden="true"><use href="#i-gift" /></svg><span><strong>Embalagem</strong> pronta para presentear</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="hero__hint" aria-hidden="true"><span></span>Mova o cursor: o buquê acompanha</p>
+  </section>
+
+  <main id="conteudo">
+
+    <!-- ============ OCASIÕES ============ -->
+    <section class="section occasions" id="ocasioes" aria-labelledby="occ-title">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow" data-reveal>Para cada momento</p>
+          <h2 id="occ-title" class="h2" data-reveal>Flores para dizer o que <em>as palavras não dão conta</em>.</h2>
+          <p class="section__lead" data-reveal>Escolha a ocasião e a gente te ajuda a montar o buquê certo, do jeito que a pessoa merece.</p>
+        </header>
+        <ul class="occ-grid">
+          <li><a class="occ" data-whatsapp="Olá! Quero um buquê para um aniversário." href="#pedido"><span class="occ__ico"><svg aria-hidden="true"><use href="#o-cake" /></svg></span><span class="occ__name">Aniversário</span><span class="occ__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span></a></li>
+          <li><a class="occ" data-whatsapp="Olá! Quero um buquê para presentear meu amor." href="#pedido"><span class="occ__ico"><svg aria-hidden="true"><use href="#o-hearts" /></svg></span><span class="occ__name">Amor e datas a dois</span><span class="occ__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span></a></li>
+          <li><a class="occ" data-whatsapp="Olá! Quero um buquê para um pedido de namoro ou casamento." href="#pedido"><span class="occ__ico"><svg aria-hidden="true"><use href="#o-ring" /></svg></span><span class="occ__name">Pedido especial</span><span class="occ__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span></a></li>
+          <li><a class="occ" data-whatsapp="Olá! Quero um buquê para presentear minha mãe." href="#pedido"><span class="occ__ico"><svg aria-hidden="true"><use href="#o-mom" /></svg></span><span class="occ__name">Para a mãe</span><span class="occ__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span></a></li>
+          <li><a class="occ" data-whatsapp="Olá! Quero um buquê para uma formatura." href="#pedido"><span class="occ__ico"><svg aria-hidden="true"><use href="#o-cap" /></svg></span><span class="occ__name">Formatura</span><span class="occ__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span></a></li>
+          <li><a class="occ" data-whatsapp="Olá! Quero mandar flores só porque sim." href="#pedido"><span class="occ__ico"><svg aria-hidden="true"><use href="#o-sun" /></svg></span><span class="occ__name">Só porque sim</span><span class="occ__go" aria-hidden="true"><svg><use href="#i-arrow" /></svg></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ BUQUÊS ============ -->
+    <section class="section section--blush bouquets" id="buques" aria-labelledby="bq-title">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Nossos buquês</p>
+            <h2 id="bq-title" class="h2" data-reveal>Rosas, mosquitinho e <em>um toque de ouro</em>.</h2>
+          </div>
+          <div class="section__aside" data-reveal>
+            <p>Cada buquê é montado no dia, com flores escolhidas uma a uma. Cores, tamanho e quantidade de rosas você define com a gente.</p>
+            <a class="link-arrow" data-link="catalogo" href="#buques">Ver o catálogo completo <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </div>
+        </header>
+
+        <ul class="bq-grid">
+          <!-- data-photo: caminho da foto real (ative CONFIG.photos em main.js) -->
+          <li class="bq" data-reveal>
+            <div class="bq__media" data-photo="assets/fotos/buque-rosas-vermelhas.jpg" data-alt="Buquê de rosas vermelhas com solidago em papel branco e dourado" style="--r1:#a3102a;--r2:#a3102a;--r3:#8e0d24">
+              <svg class="bq__art" viewBox="0 0 200 240" aria-hidden="true"><use href="#art-bouquet" /></svg>
+              <span class="tag">Clássico</span>
+            </div>
+            <div class="bq__body">
+              <h3>Rosas vermelhas com solidago</h3>
+              <p>Rosas vermelhas intensas, ramos de solidago e folhagem, no embrulho branco com borda dourada.</p>
+              <div class="bq__foot"><span class="price">Sob consulta</span><a class="btn btn--mini" data-whatsapp="Olá! Tenho interesse no buquê de rosas vermelhas com solidago." href="#pedido">Pedir este <svg aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
+            </div>
+          </li>
+          <li class="bq" data-reveal>
+            <div class="bq__media" data-photo="assets/fotos/buque-vermelhas-e-brancas.jpg" data-alt="Buquê de rosas vermelhas e brancas com mosquitinho" style="--r1:#a3102a;--r2:#f4ede2;--r3:#f4ede2">
+              <svg class="bq__art" viewBox="0 0 200 240" aria-hidden="true"><use href="#art-bouquet" /></svg>
+              <span class="tag">Mais romântico</span>
+            </div>
+            <div class="bq__body">
+              <h3>Vermelhas e brancas com mosquitinho</h3>
+              <p>O equilíbrio entre paixão e delicadeza: rosas vermelhas e brancas envoltas em nuvens de mosquitinho.</p>
+              <div class="bq__foot"><span class="price">Sob consulta</span><a class="btn btn--mini" data-whatsapp="Olá! Tenho interesse no buquê de rosas vermelhas e brancas com mosquitinho." href="#pedido">Pedir este <svg aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
+            </div>
+          </li>
+          <li class="bq" data-reveal>
+            <div class="bq__media" data-photo="assets/fotos/buque-rosas-brancas.jpg" data-alt="Buquê de rosas brancas com mosquitinho" style="--r1:#f4ede2;--r2:#fbf6ee;--r3:#efe5d6">
+              <svg class="bq__art" viewBox="0 0 200 240" aria-hidden="true"><use href="#art-bouquet" /></svg>
+              <span class="tag">Delicado</span>
+            </div>
+            <div class="bq__body">
+              <h3>Rosas brancas e mosquitinho</h3>
+              <p>Branco sobre branco, com mosquitinho farto. Elegante para pedidos, formaturas e homenagens.</p>
+              <div class="bq__foot"><span class="price">Sob consulta</span><a class="btn btn--mini" data-whatsapp="Olá! Tenho interesse no buquê de rosas brancas com mosquitinho." href="#pedido">Pedir este <svg aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
+            </div>
+          </li>
+          <li class="bq" data-reveal>
+            <div class="bq__media" data-photo="assets/fotos/rosa-individual.jpg" data-alt="Rosa vermelha individual embrulhada com mosquitinho" style="--r1:#a3102a">
+              <svg class="bq__art" viewBox="0 0 200 240" aria-hidden="true"><use href="#art-single" /></svg>
+              <span class="tag">Lembrança</span>
+            </div>
+            <div class="bq__body">
+              <h3>Rosa individual</h3>
+              <p>Uma rosa com mosquitinho e embrulho caprichado. Pequena no tamanho, enorme no recado.</p>
+              <div class="bq__foot"><span class="price">Sob consulta</span><a class="btn btn--mini" data-whatsapp="Olá! Tenho interesse na rosa individual embrulhada." href="#pedido">Pedir este <svg aria-hidden="true"><use href="#i-arrow" /></svg></a></div>
+            </div>
+          </li>
+        </ul>
+        <p class="note" data-reveal>Os valores variam conforme a quantidade de rosas, as flores da estação e os adicionais. Peça seu orçamento pelo WhatsApp.</p>
+      </div>
+    </section>
+
+    <!-- ============ ADICIONAIS ============ -->
+    <section class="section extras" aria-labelledby="ex-title">
+      <div class="container extras__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Adicionais</p>
+          <h2 id="ex-title" class="h2" data-reveal>Deixe o presente <em>ainda mais seu</em>.</h2>
+          <p class="section__lead" data-reveal>Complete o buquê com um mimo. Pergunte pelo WhatsApp o que está disponível no dia.</p>
+        </div>
+        <ul class="extras__list">
+          <!-- PLACEHOLDER: confirme com a floricultura quais adicionais ela oferece -->
+          <li data-reveal><span class="extras__ico"><svg aria-hidden="true"><use href="#i-chat" /></svg></span><div><h3>Cartão com mensagem</h3><p>Você escreve, a gente coloca junto das flores.</p></div></li>
+          <li data-reveal><span class="extras__ico"><svg aria-hidden="true"><use href="#i-gift" /></svg></span><div><h3>Chocolates</h3><p>O par perfeito para um buquê de rosas.</p></div></li>
+          <li data-reveal><span class="extras__ico"><svg aria-hidden="true"><use href="#o-hearts" /></svg></span><div><h3>Pelúcia ou balão</h3><p>Para aniversários e datas especiais.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ENTREGAS ============ -->
+    <section class="delivery" id="entregas" aria-labelledby="dl-title">
+      <div class="container delivery__grid">
+        <div class="delivery__text">
+          <p class="eyebrow eyebrow--light" data-reveal>Fazemos entregas</p>
+          <h2 id="dl-title" class="h2 h2--light" data-reveal>Do nosso ateliê <em class="foil">direto para quem você ama</em>.</h2>
+          <p data-reveal>Entregamos em Sobral e em Ibiapina. Combine o dia, o horário e o endereço pelo WhatsApp e consulte a taxa de entrega para o seu bairro.</p>
+          <a class="btn btn--cream" data-whatsapp="Olá! Gostaria de saber sobre entregas." href="#pedido" data-reveal>
+            <svg aria-hidden="true"><use href="#i-wa" /></svg>
+            Consultar entrega
+          </a>
+        </div>
+        <ul class="places">
+          <li class="place" data-reveal>
+            <span class="place__ico"><svg aria-hidden="true"><use href="#i-pin" /></svg></span>
+            <div><p class="place__city">Sobral</p><p class="place__where">Centro</p></div>
+          </li>
+          <li class="place" data-reveal>
+            <span class="place__ico"><svg aria-hidden="true"><use href="#i-pin" /></svg></span>
+            <div><p class="place__city">Ibiapina</p><p class="place__where">Sítio Ouro</p></div>
+          </li>
+        </ul>
+        <svg class="delivery__art" viewBox="0 0 120 130" aria-hidden="true"><use href="#mark-line" /></svg>
+      </div>
+    </section>
+
+    <!-- ============ COMO PEDIR ============ -->
+    <section class="section how" id="como-pedir" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow" data-reveal>Como pedir</p>
+          <h2 id="how-title" class="h2" data-reveal>Do “quero mandar flores” ao <em>sorriso na porta</em>.</h2>
+        </header>
+        <ol class="steps">
+          <li class="steps__line" aria-hidden="true"><span></span></li>
+          <li class="step" data-reveal><span class="step__n">01</span><h3>Escolha</h3><p>Veja o catálogo ou conte a ocasião e o seu orçamento.</p></li>
+          <li class="step" data-reveal><span class="step__n">02</span><h3>Chame no WhatsApp</h3><p>A gente confirma flores, cores, tamanho e valor com você.</p></li>
+          <li class="step" data-reveal><span class="step__n">03</span><h3>Personalize</h3><p>Escreva o cartão e escolha os adicionais, se quiser.</p></li>
+          <li class="step" data-reveal><span class="step__n">04</span><h3>Receba</h3><p>Entregamos no endereço combinado, em Sobral ou Ibiapina.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ INSTAGRAM / CLIENTES ============ -->
+    <section class="section section--cream gallery" id="momentos" aria-labelledby="gl-title">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow" data-reveal>Clientes e bastidores</p>
+            <h2 id="gl-title" class="h2" data-reveal>Momentos que <em>a gente ajudou a florir</em>.</h2>
+          </div>
+          <div class="section__aside" data-reveal>
+            <p>Entregas, clientes felizes e o passo a passo da montagem estão nos destaques do nosso Instagram.</p>
+            <a class="link-arrow" data-link="instagram" href="#momentos"><svg aria-hidden="true"><use href="#i-ig" /></svg> @floriculturaouroverde_</a>
+          </div>
+        </header>
+        <ul class="gl-grid">
+          <li class="gl gl--tall" data-reveal><div class="gl__media" data-photo="assets/fotos/galeria-1.jpg" data-alt="Buquê de rosas vermelhas da Ouro Verde" style="--r1:#a3102a;--r2:#a3102a;--r3:#a3102a"><svg class="bq__art" viewBox="0 0 200 240" aria-hidden="true"><use href="#art-bouquet" /></svg></div></li>
+          <li class="gl" data-reveal><div class="gl__media" data-photo="assets/fotos/galeria-2.jpg" data-alt="Buquê de rosas brancas com mosquitinho" style="--r1:#f4ede2;--r2:#fbf6ee;--r3:#efe5d6"><svg class="bq__art" viewBox="0 0 200 240" aria-hidden="true"><use href="#art-bouquet" /></svg></div></li>
+          <li class="gl" data-reveal><div class="gl__media gl__media--cream" data-photo="assets/fotos/galeria-3.jpg" data-alt="Rosa vermelha individual com mosquitinho" style="--r1:#a3102a"><svg class="bq__art" viewBox="0 0 200 240" aria-hidden="true"><use href="#art-single" /></svg></div></li>
+          <li class="gl" data-reveal><div class="gl__media gl__media--rose" data-photo="assets/fotos/galeria-4.jpg" data-alt="Entrega de buquê da Ouro Verde" style="--r1:#f4ede2;--r2:#fbf6ee;--r3:#efe5d6"><svg class="bq__art" viewBox="0 0 200 240" aria-hidden="true"><use href="#art-bouquet" /></svg></div></li>
+          <li class="gl" data-reveal><a class="gl__ig" data-link="instagram" href="#momentos"><svg aria-hidden="true"><use href="#i-ig" /></svg><span class="gl__ig-title">Siga a gente no Instagram</span><span class="gl__ig-handle">@floriculturaouroverde_</span></a></li>
+        </ul>
+
+        <!--
+          DEPOIMENTOS: use apenas depoimentos reais, com autorização dos clientes.
+          Para ativar, remova o atributo hidden e troque os textos.
+        -->
+        <div class="quotes" hidden>
+          <figure class="quote"><blockquote>“Depoimento real do cliente.”</blockquote><figcaption>Nome do cliente · Sobral</figcaption></figure>
+          <figure class="quote"><blockquote>“Depoimento real do cliente.”</blockquote><figcaption>Nome do cliente · Ibiapina</figcaption></figure>
+          <figure class="quote"><blockquote>“Depoimento real do cliente.”</blockquote><figcaption>Nome do cliente · Sobral</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DÚVIDAS ============ -->
+    <section class="section faq" id="duvidas" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div>
+          <p class="eyebrow" data-reveal>Dúvidas</p>
+          <h2 id="faq-title" class="h2" data-reveal>Perguntas <em>frequentes</em>.</h2>
+          <p class="section__lead" data-reveal>Não achou sua resposta? É só chamar a gente no WhatsApp.</p>
+        </div>
+        <div class="faq__list">
+          <details data-reveal>
+            <summary>Como faço meu pedido?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Pelo WhatsApp ou pelo link da nossa bio. Conte a ocasião, as cores que você imagina e o seu orçamento, e a gente monta a proposta.</p>
+          </details>
+          <details data-reveal>
+            <summary>Vocês fazem entregas?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Sim. Entregamos em Sobral e em Ibiapina. A taxa e os horários dependem do endereço e são combinados no atendimento.</p>
+          </details>
+          <details data-reveal>
+            <summary>Quanto custa um buquê?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Depende da quantidade e do tipo de flores, do tamanho e dos adicionais. Envie sua ideia pelo WhatsApp e passamos o valor.</p>
+          </details>
+          <details data-reveal>
+            <summary>Com quanto tempo de antecedência devo pedir?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Quanto antes, melhor, principalmente em datas como Dia das Mães e Dia dos Namorados, quando a agenda enche rápido. Fale com a gente para confirmar a disponibilidade.</p>
+          </details>
+          <details data-reveal>
+            <summary>Posso personalizar o buquê e mandar um cartão?<span class="faq__ico"><svg aria-hidden="true"><use href="#i-plus" /></svg></span></summary>
+            <p>Pode e deve. Você escolhe cores, flores e a mensagem do cartão, e ainda pode incluir adicionais.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA / PEDIDO ============ -->
+    <section class="cta" id="pedido" aria-labelledby="cta-title">
+      <div class="container cta__grid">
+        <div class="cta__text">
+          <p class="eyebrow" data-reveal>Faça seu pedido</p>
+          <h2 id="cta-title" class="h2" data-reveal>Tem alguém especial <em>em mente</em>?</h2>
+          <p data-reveal>Preencha o essencial e enviamos tudo pronto para o nosso WhatsApp. Se preferir, veja o catálogo ou fale direto com a gente.</p>
+          <div class="cta__links" data-reveal>
+            <a class="contact-line" data-whatsapp="Olá! Vim pelo site." href="#pedido"><svg aria-hidden="true"><use href="#i-wa" /></svg><span data-phone>WhatsApp</span></a>
+            <a class="contact-line" data-link="catalogo" href="#buques"><svg aria-hidden="true"><use href="#i-book" /></svg><span>Catálogo da floricultura</span></a>
+            <a class="contact-line" data-link="instagram" href="#momentos"><svg aria-hidden="true"><use href="#i-ig" /></svg><span>@floriculturaouroverde_</span></a>
+          </div>
+        </div>
+
+        <form class="order" id="order-form" novalidate data-reveal>
+          <div class="order__row">
+            <label class="field">
+              <span>Seu nome</span>
+              <input name="nome" type="text" autocomplete="name" required placeholder="Como podemos te chamar?" />
+            </label>
+            <label class="field">
+              <span>Ocasião</span>
+              <select name="ocasiao">
+                <option>Aniversário</option>
+                <option>Amor e datas a dois</option>
+                <option>Pedido especial</option>
+                <option>Para a mãe</option>
+                <option>Formatura</option>
+                <option>Só porque sim</option>
+                <option>Outra</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="field field--chips">
+            <legend>Flores</legend>
+            <label class="chip-opt"><input type="radio" name="flores" value="rosas vermelhas" checked /><span>Rosas vermelhas</span></label>
+            <label class="chip-opt"><input type="radio" name="flores" value="rosas brancas" /><span>Rosas brancas</span></label>
+            <label class="chip-opt"><input type="radio" name="flores" value="vermelhas e brancas" /><span>Vermelhas e brancas</span></label>
+            <label class="chip-opt"><input type="radio" name="flores" value="o que vocês sugerirem" /><span>Me surpreenda</span></label>
+          </fieldset>
+          <div class="order__row">
+            <label class="field">
+              <span>Para quando?</span>
+              <input name="data" type="date" />
+            </label>
+            <label class="field">
+              <span>Cidade</span>
+              <select name="cidade">
+                <option>Sobral</option>
+                <option>Ibiapina</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Mensagem do cartão <small>(opcional)</small></span>
+            <textarea name="cartao" rows="3" placeholder="Escreva aqui o que vai no cartão"></textarea>
+          </label>
+          <button class="btn btn--rose btn--block" type="submit">
+            <svg aria-hidden="true"><use href="#i-wa" /></svg>
+            Enviar pedido pelo WhatsApp
+          </button>
+          <p class="form-note" role="status" aria-live="polite">Sem compromisso: o valor é confirmado no atendimento.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo-light.svg" alt="Ouro Verde Floricultura" width="180" height="129" loading="lazy" />
+        <p class="footer__tag">Mais que flores, é sobre sentimentos.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#ocasioes">Ocasiões</a>
+        <a href="#buques">Buquês</a>
+        <a href="#entregas">Entregas</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <div class="footer__contact">
+        <p><a data-whatsapp="Olá! Vim pelo site." href="#pedido"><span data-phone>WhatsApp</span></a></p>
+        <p><a data-link="instagram" href="#momentos">@floriculturaouroverde_</a></p>
+        <p><a data-link="instagramIbiapina" href="#momentos">@floriculturaouroverde_ibiapina</a></p>
+        <p><a data-link="biosite" href="#pedido">bio.site/OuroVerdeBoques</a></p>
+      </div>
+      <div class="footer__places">
+        <p><svg aria-hidden="true"><use href="#i-pin" /></svg> Sobral · Centro</p>
+        <p><svg aria-hidden="true"><use href="#i-pin" /></svg> Ibiapina · Sítio Ouro</p>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <p>© <span id="year">2026</span> Ouro Verde Floricultura. Todos os direitos reservados.</p>
+      <a class="credit" href="https://wesleymsqt.github.io/my-portfolio/" target="_blank" rel="noopener">Designed &amp; developed by <svg class="credit__logo" viewBox="3 -52 160 55" role="img" aria-label="wm"><path fill="currentColor" d="M18.6 0.9 17.7 0.1Q16.7 -10.7 15.7 -20Q14.6 -29.3 13.5 -38Q13.3 -40.1 12.7 -40.8Q12 -41.5 11 -41.5Q10 -41.5 8.7 -40.7Q7.4 -39.8 6 -38.4L4.8 -39.6Q8.3 -44.6 11.7 -47.1Q15 -49.6 18.4 -49.6Q22.2 -49.6 24.1 -47.5Q25.9 -45.4 26.2 -40.8Q26.8 -34.4 27.4 -26.5Q27.9 -18.7 28.3 -11Q32.9 -19.4 37.5 -28.6Q42.1 -37.9 46.9 -47.6H53Q53.4 -44.7 53.9 -39.8Q54.4 -34.9 54.9 -29.2Q55.3 -23.5 55.8 -18.1Q56.3 -12.6 56.7 -8.6Q60.2 -13.1 63 -16.8Q65.7 -20.5 68.5 -25.1Q70.1 -27.7 70.6 -30.3Q71.1 -32.9 70.1 -35.4L68.4 -39.8Q66.9 -43.9 68.8 -46.9Q70.6 -49.9 73.9 -49.9Q77.1 -49.9 78.7 -47.9Q80.2 -45.8 80.2 -42.6Q80.2 -40.3 79.2 -37.7Q78.1 -35 75.4 -30.2Q71.6 -23.5 65.6 -15.6Q59.6 -7.7 52.1 0.2L46.2 0.9L45.3 0.1Q44.5 -7.7 43.8 -15.1Q43 -22.5 41.9 -31.4Q38.2 -23.6 33.8 -15.2Q29.3 -6.9 24.9 0.2ZM87.6 0 75.4 0.7 74.6 0 82.3 -36.8Q83.2 -40.8 79.5 -42.3L77.7 -43.2L77.9 -44.2L96.5 -49.7L97.4 -48.8L95.3 -38Q100.4 -43.3 105.7 -46.5Q111 -49.6 115.6 -49.6Q118.8 -49.6 120.9 -47.7Q123 -45.7 123 -41.6Q123 -40.7 122.9 -39.8Q122.8 -38.9 122.7 -37.9Q127.7 -43.3 132.8 -46.5Q138 -49.6 142.7 -49.6Q145.9 -49.6 147.9 -47.7Q150 -45.7 150 -41.6Q150 -39.5 149.6 -37.2Q149.2 -35 148.6 -32.6L143.4 -11.2Q143 -9.6 142.7 -8.5Q142.4 -7.4 142.4 -6.6Q142.4 -4.5 144.1 -4.5Q145.6 -4.5 147.5 -5.8Q149.3 -7 151.5 -9.2L152.5 -8.2Q151.1 -6 148.8 -3.8Q146.5 -1.5 143.4 0Q140.4 1.5 136.6 1.5Q133.3 1.5 131.5 -0.1Q129.7 -1.6 129.7 -4.4Q129.7 -6.5 130.2 -8.8Q130.7 -11 131.4 -13.4L135.5 -30.3Q136.1 -32.9 136.6 -35.1Q137 -37.3 137 -38.7Q137 -42.2 133.8 -42.2Q129.2 -42.2 122.2 -35.3Q122.1 -35.1 122 -34.9Q122 -34.6 122 -34.3L119.2 -21.3Q118.1 -16 117.1 -10.7Q116.1 -5.4 115 0L102.9 0.7L102.1 0L108.8 -31.7Q109.2 -33.7 109.5 -35.5Q109.8 -37.2 109.8 -38.5Q109.8 -41.8 106.8 -41.8Q101.7 -41.8 94.8 -35.3L91.7 -21.3Q90.6 -16 89.6 -10.7Q88.6 -5.4 87.6 0Z"/><circle cx="152" cy="-5.5" r="7" fill="#ffb36b"/></svg></a>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-whatsapp="Olá! Vim pelo site e gostaria de fazer um pedido." href="#pedido" aria-label="Pedir pelo WhatsApp">
+    <svg aria-hidden="true"><use href="#i-wa" /></svg>
+  </a>
+</body>
+</html>
