@@ -160,7 +160,7 @@ function paperTextures() {
   return { map, metal };
 }
 
-function paperPanel({ apexY, topY, peak, rTop, span, seg = 10 }) {
+function paperPanel({ apexY, topY, peak, rBot, rTop, span, flare = 0.2, seg = 10 }) {
   const geo = new THREE.PlaneGeometry(1, 1, seg, seg);
   const pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) {
@@ -169,7 +169,8 @@ function paperPanel({ apexY, topY, peak, rTop, span, seg = 10 }) {
     const edgeTop = topY + peak * (1 - Math.abs(2 * s - 1));
     const y = apexY + (edgeTop - apexY) * t;
     const k = (y - apexY) / (topY - apexY);
-    const r = rTop * Math.max(0.04, k) * (1 + 0.1 * t * t);
+    // cone truncado (a base fica aberta para os caules) que abre na boca
+    const r = (rBot + (rTop - rBot) * k) * (1 + flare * t * t);
     const a = (s - 0.5) * span;
     pos.setXYZ(i, Math.sin(a) * r, y, Math.cos(a) * r);
   }
@@ -214,7 +215,7 @@ export function createBouquetScene(canvas, { isMobile = false, lowPower = false,
     red: new Petal({ color: COLORS.red, roughness: 0.62, vertexColors: true, side: THREE.DoubleSide, ...velvet, ...(lite ? {} : { sheenColor: new THREE.Color(COLORS.redSheen) }) }),
     white: new Petal({ color: COLORS.white, roughness: 0.7, vertexColors: true, side: THREE.DoubleSide, ...velvet, ...(lite ? {} : { sheenColor: new THREE.Color('#fff4e8') }) }),
     paper: new THREE.MeshStandardMaterial({ map: paperTex.map, metalnessMap: paperTex.metal, metalness: 1, roughness: 0.55, side: THREE.DoubleSide }),
-    paperInner: new THREE.MeshStandardMaterial({ color: '#efe6d6', roughness: 0.8, side: THREE.DoubleSide }),
+    stem: new THREE.MeshStandardMaterial({ color: '#4d7a3a', roughness: 0.7 }),
     gold: new THREE.MeshStandardMaterial({ color: COLORS.gold, metalness: 1, roughness: 0.28 }),
     leaf: new THREE.MeshStandardMaterial({ color: COLORS.green, roughness: 0.6, side: THREE.DoubleSide }),
     leafDeep: new THREE.MeshStandardMaterial({ color: COLORS.greenDeep, roughness: 0.65, side: THREE.DoubleSide }),
@@ -238,7 +239,7 @@ export function createBouquetScene(canvas, { isMobile = false, lowPower = false,
   holder.add(bouquet);
   scene.add(holder);
 
-  const DOME = new THREE.Vector3(0, 0.5, 0);
+  const DOME = new THREE.Vector3(0, 0.12, 0); // fundo do arranjo afundado na boca do cone
   const R = 1.22;
   const up = new THREE.Vector3(0, 1, 0);
   const dummy = new THREE.Object3D();
@@ -323,25 +324,49 @@ export function createBouquetScene(canvas, { isMobile = false, lowPower = false,
   }
   bouquet.add(leaves, leaves2);
 
-  // Papel: camada externa branca com ponta dourada + camada interna creme
+  // Miolo verde atrás das flores: os vãos mostram folhagem, não o papel
+  const filler = new THREE.Mesh(new THREE.SphereGeometry(R * 0.86, lite ? 16 : 28, lite ? 10 : 16, 0, Math.PI * 2, 0, Math.PI * 0.62), M.leafDeep);
+  filler.position.copy(DOME);
+  bouquet.add(filler);
+
+  // Caules saindo por baixo do embrulho, presos pela fita
+  const stemGeo = new THREE.CylinderGeometry(0.028, 0.024, 1, 6, 1);
+  stemGeo.translate(0, -0.5, 0);
+  const stemCount = 13;
+  const stems = new THREE.InstancedMesh(stemGeo, M.stem, stemCount);
+  const STEM_TOP = -1.7;
+  for (let i = 0; i < stemCount; i++) {
+    const a = i * 2.39996;
+    const rr = 0.05 + Math.sqrt(i / stemCount) * 0.17;
+    dummy.position.set(Math.cos(a) * rr, STEM_TOP, Math.sin(a) * rr);
+    dummy.rotation.set((rand() - 0.5) * 0.12, 0, (rand() - 0.5) * 0.12);
+    dummy.scale.set(1, 1.35 + rand() * 0.35, 1);
+    dummy.updateMatrix();
+    stems.setMatrixAt(i, dummy.matrix);
+  }
+  dummy.rotation.set(0, 0, 0);
+  bouquet.add(stems);
+
+  // Papel: duas camadas brancas com ponta e borda dourada, subindo em volta das flores
   const paperGroup = new THREE.Group();
-  const APEX = -2.7;
+  const APEX = -2.25;
+  const R_BOT = 0.24;
   const panels = 7;
   for (let i = 0; i < panels; i++) {
-    const g = paperPanel({ apexY: APEX, topY: 0.2 + rand() * 0.12, peak: 0.42 + rand() * 0.22, rTop: 1.48, span: 1.4, seg: lite ? 6 : 10 });
+    const g = paperPanel({ apexY: APEX, topY: 0.45 + rand() * 0.15, peak: 0.55 + rand() * 0.3, rBot: R_BOT, rTop: 1.5, span: 1.45, flare: 0.24, seg: lite ? 6 : 10 });
     const mesh = new THREE.Mesh(g, M.paper);
     mesh.rotation.y = (i / panels) * Math.PI * 2;
     paperGroup.add(mesh);
   }
   for (let i = 0; i < 6; i++) {
-    const g = paperPanel({ apexY: APEX + 0.2, topY: 0.15, peak: 0.3, rTop: 1.3, span: 1.4, seg: lite ? 5 : 8 });
-    const mesh = new THREE.Mesh(g, M.paperInner);
+    const g = paperPanel({ apexY: APEX + 0.25, topY: 0.7, peak: 0.45, rBot: R_BOT * 0.9, rTop: 1.38, span: 1.5, flare: 0.3, seg: lite ? 5 : 8 });
+    const mesh = new THREE.Mesh(g, M.paper);
     mesh.rotation.y = (i / 6) * Math.PI * 2 + 0.45;
     paperGroup.add(mesh);
   }
-  // Fita dourada amarrando o embrulho
-  const ribbonY = -1.55;
-  const ribbonR = 1.48 * ((ribbonY - APEX) / (0.26 - APEX)) + 0.02;
+  // Fita dourada amarrando o embrulho, perto da base
+  const ribbonY = -1.95;
+  const ribbonR = R_BOT + (1.5 - R_BOT) * ((ribbonY - APEX) / (0.45 - APEX)) + 0.03;
   const ribbon = new THREE.Mesh(new THREE.TorusGeometry(ribbonR, 0.05, 8, lite ? 40 : 72), M.gold);
   ribbon.rotation.x = Math.PI / 2;
   ribbon.position.y = ribbonY;
@@ -426,7 +451,7 @@ export function createBouquetScene(canvas, { isMobile = false, lowPower = false,
     } else {
       // Celular: buquê na parte de baixo, abaixo do texto
       // (offset vertical negativo empurra o buquê para baixo do quadro)
-      camera.setViewOffset(w, h, 0, -h * (camera.aspect < 0.8 ? 0.27 : 0.18), w, h);
+      camera.setViewOffset(w, h, 0, -h * (camera.aspect < 0.8 ? 0.2 : 0.14), w, h);
       distScale = Math.min(2.2, 1.0 / camera.aspect);
       lift = 0;
     }

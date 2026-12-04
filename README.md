@@ -34,7 +34,8 @@ The site copy is in Brazilian Portuguese. Every call to action sends the visitor
 - Petals are bent planes: a cup that follows the layer's radius, an outward roll at the tip and vertex colors that darken toward the base.
 - Velvety petals with `MeshPhysicalMaterial` sheen (plain `MeshStandardMaterial` in lite mode).
 - Baby's breath (up to 1,100 florets) and solidago plumes are instanced icosahedrons placed in seeded clusters, so the bouquet is identical on every load.
-- Wrapping paper: pointed cone panels generated from a grid, with a canvas texture whose gold band uses a `metalnessMap`, reflecting a `RoomEnvironment`.
+- The flowers sit inside the wrap: the head of the bouquet sinks into the mouth of a truncated paper cone, a dark green dome behind the roses fills the gaps like foliage, and a bundle of stems comes out below the gold ribbon.
+- Wrapping paper: two layers of pointed cone panels generated from a grid, with a canvas texture whose gold band uses a `metalnessMap`, reflecting a `RoomEnvironment`.
 - Falling petals: one `InstancedMesh` with per-instance colors.
 - Transparent renderer over a CSS gradient, `NeutralToneMapping` to keep the reds true.
 - Composition via `camera.setViewOffset`: the bouquet sits to the right of the text on desktop and below it on mobile.
